@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de Lugares - Google Maps</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="#">MAPS</a>
+      
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav mx-auto">
+
+          <!-- Categorías con búsqueda -->
+          <li class="nav-item"><a class="nav-link active" href="#" onclick="searchCategory('restaurant')">Restaurant</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="searchCategory('café')">Coffee Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="searchCategory('gasolinera')">Gas Station</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="searchCategory('hotel')">Hotels</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="searchCategory('tienda')">Groceries</a></li>
+
+        </ul>
+
+        <img src="https://testingbot.com/free-online-tools/random-avatar/300" class="rounded-circle" alt="user" width="30px">
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN SECTION -->
+  <div class="search-section">
+    <div class="row">
+
+      <!-- SIDEBAR -->
+      <aside class="col-lg-4 position-absolute">
+
+        <h4 class="fw-semibold mb-3">Where do you want to go?</h4>
+
+        <div class="input-group mb-3">
+            <input type="text" value="Nuevo Casas Grandes" class="form-control" id="location-input">
+            <button class="btn btn-primary" id="search-btn"><i class="fa fa-search"></i></button>
+        </div>
+
+        <div class="mb-4">
+            <button class="btn btn-outline-warning filter-btn me-2"><i class="fa fa-star"></i> Valorados</button>
+            <button class="btn btn-outline-secondary filter-btn me-2">Nearest</button>
+        </div>
+
+        <!-- LISTA DE RESULTADOS -->
+        <div id="restaurants-list"></div>
+
+      </aside>
+
+      <!-- MAPA -->
+      <div class="col-lg-12">
+        <div id="map" class="map-container"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+
+  <!-- Google Maps API -->
+  <script async
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDzs1VwZkVwxp1jtrx5cBg_MUvDiC3v4L8&loading=async&libraries=places,geometry&callback=initMap">
+  </script>
+
+</body>
+</html>
